@@ -1,0 +1,26 @@
+[
+  {
+    "titlePrefix": "Playwright DataDriven Summit 1",
+    "description": "Playwright test event 1",
+    "city": "Bareilly",
+    "venue": "Test Venue 1",
+    "dateTime": "2027-01-02T15:05",
+    "price": "100",
+    "totalSeats": "50",
+    "fullName": "Aditya Veer Singh",
+    "email": "adi1@xyz.com",
+    "phone": "90587643454"
+  },
+  {
+    "titlePrefix": "Playwright DataDriven Summit 2",
+    "description": "Playwright test event 2",
+    "city": "Noida",
+    "venue": "Test Venue 2",
+    "dateTime": "2027-01-10T18:30",
+    "price": "150",
+    "totalSeats": "75",
+    "fullName": "Aditya Test User",
+    "email": "adi2@xyz.com",
+    "phone": "9058755558"
+  }
+]

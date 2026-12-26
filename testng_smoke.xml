@@ -1,0 +1,33 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="TestSuite" parallel="classes" verbose="1" thread-count="3">
+  
+  <test name="RegressionTests">
+
+  <groups> 
+  <!-- //only runs those tests which we marked as "groups" -->
+  <run> 
+  <include name = "smoke" />
+  </run>
+  </groups>
+
+    <classes>
+      <class name="tests.FramworkBuildDataDrivenTest" />
+      <class name="tests.MoreUIValidationsTest" />
+      <class name="tests.UIValidationsContinuedTestjava" />
+      <class name="tests.MockWebTest" />
+    </classes>
+</test>
+
+</suite>
+
+<!-- name="TestSuite": Names your overall test suite in TestNG console output and HTML reports.
+
+  
+parallel="classes": Tells TestNG to run different test classes at the same time on separate threads (instead of waiting for one class to finish before starting the next).
+
+  
+thread-count="3": Caps concurrency at 3 parallel threads (up to 3 browser windows at once). If 4 classes have tests to run, 3 start together and the 4th waits for a thread to free up.
+
+  
+verbose="1": Controls TestNG’s console log detail (0 = minimal, 1 = standard summary, up to 10 = very detailed debug logs). -->

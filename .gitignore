@@ -1,0 +1,10 @@
+# Maven build folder & Allure results
+target/
+
+# Playwright traces & screenshots
+*.zip
+*.png
+
+# Local IDE & tool folders
+.vscode/
+.playwright-mcp/
