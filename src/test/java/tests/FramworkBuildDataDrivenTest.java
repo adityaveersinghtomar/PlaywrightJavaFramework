@@ -33,7 +33,7 @@ public class FramworkBuildDataDrivenTest extends TestBase {
       "framework" }, dataProvider = "eventBookingData", description = "Create Event -Book that event and verify if its booked")
   public void DemoTest(HashMap<String, String> data) {
 
-    // String eventTitle = "Playwright Framwork Test";
+    String eventTitle = data.get("titlePrefix") + " " + System.currentTimeMillis();
 
     LoginPage loginPage = new LoginPage(page, base_url);
     DashboardPage dashboardPage = loginPage.LogintoApplication();
@@ -44,7 +44,7 @@ public class FramworkBuildDataDrivenTest extends TestBase {
     adminEventsPage.goTo();
     adminEventsPage.createEvent(
         // picking the values from json-> DataProviderUtil.java
-        data.get("titlePrefix"),
+        eventTitle,
         data.get("description"),
         data.get("city"),
         data.get("venue"),
@@ -56,7 +56,7 @@ public class FramworkBuildDataDrivenTest extends TestBase {
 
     EventsPage eventspage = new EventsPage(page);
     eventspage.goTo();
-    Locator targetCard = eventspage.findEventCards(data.get("titlePrefix"));
+    Locator targetCard = eventspage.findEventCards(eventTitle);
     int seatsNumBeforeBooking = eventspage.getSteatsCount(targetCard);
     BookingFormPage bookingFormPage = eventspage.proceedToBookingEvent(targetCard);
     bookingFormPage.fillAndConfirm(
@@ -77,7 +77,7 @@ public class FramworkBuildDataDrivenTest extends TestBase {
     page.waitForTimeout(1000);
     Locator eventCardsAfterBookingLocator = page.getByTestId("event-card");
     Locator targetCardAfterBooking = eventCardsAfterBookingLocator
-        .filter(new Locator.FilterOptions().setHasText(data.get("titlePrefix")));
+        .filter(new Locator.FilterOptions().setHasText(eventTitle));
     assertThat(targetCardAfterBooking).isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(10000));
 
     String seatsTextAfterBooking = targetCardAfterBooking.getByText("seats").innerText();

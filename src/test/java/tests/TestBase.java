@@ -10,7 +10,6 @@ import org.testng.annotations.BeforeMethod;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
-import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.Tracing;
@@ -47,7 +46,7 @@ public class TestBase {
     } else if ("safari".equals(browserName)) {
       browser = playwright.webkit().launch();
     } else {
-      browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+      browser = playwright.chromium().launch();
     }
 
     context = browser.newContext();
